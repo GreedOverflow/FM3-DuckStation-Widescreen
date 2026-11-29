@@ -1,0 +1,7 @@
+[Test Hide Portrait]
+Type = Gameshark
+Activation = EndFrame
+D009F4B8 0010
+8009F4B8 0010
+D009F4BA A613
+8009F4BA A600
