@@ -65,7 +65,7 @@ The supplied interpretation is that the horizontal pattern has no meaningful hor
 #### Button prompt and title text
 
 - Button prompt packet: 0x8013AA14.
-- Circle button icon «○» at X 11–23, Y 18–30 (12 × 12).
+- Square button icon «□» at X 11–23, Y 18–30 (12 × 12).
 - Reported source: VRAM X 928, V 12; CLUT (912,209).
 - The supplied VRAM screenshot reportedly shows the PS1 button-icon atlas containing ○, ×, △ and □, each 12 × 12 source pixels.
 - The final letter «е» of «Выбрать оружие» is reported at packet 0x8013AB18, screen X 102–108, Y 18–30 (6 × 12), texture X 1000, V 28.
@@ -76,7 +76,7 @@ The icon and title glyphs are textured sprites. Their screen-space destination r
 #### Widescreen implications (working design proposal)
 
 1. The frame and backing form a nearly full-width context plaque. The proposed layout treatment is to keep the plaque spanning the widened screen rather than compressing the entire 310-pixel frame into the central 4:3 region.
-2. The Circle icon is square in the reported source and native screen rectangle (12 × 12). Under a horizontal 4:3-to-16:9 stretch it may become wider than tall; a candidate correction is a 9 × 12 destination rectangle, or a separately resampled 9 × 12 source asset. These are proposals, not tested fixes.
+2. The Square icon is square in the reported source and native screen rectangle (12 × 12). Under a horizontal 4:3-to-16:9 stretch it may become wider than tall; a candidate correction is a 9 × 12 destination rectangle, or a separately resampled 9 × 12 source asset. These are proposals, not tested fixes.
 3. The title glyphs are reported as 6 × 12 SPRT rectangles. Preserve glyph proportions; do not assume that changing destination width alone is safe, because textured-rectangle sampling may crop or distort the source.
 4. The horizontal strips, side caps and corner pieces have different roles. Do not apply one uniform transform to every primitive in the plaque.
 5. The plaque is positioned immediately above the upper opponent panel; its full-width behavior should be considered together with the upper panel background, while its icon and text remain bounded content.
