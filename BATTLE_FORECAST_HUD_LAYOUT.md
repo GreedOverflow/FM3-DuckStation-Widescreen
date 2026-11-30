@@ -21,12 +21,68 @@ The screen is arranged as two horizontal status panels surrounding a central 3D 
 
 | Region | Logical coordinates | Contents |
 |---|---:|---|
-| Context/action header | Y 16–31 | Context label, e.g. «Выбрать оружие» |
+| Context/action header | Y 15–33 | Framed context label «Выбрать оружие», ○ button prompt |
 | Upper panel — target/opponent | Y 33–75 | Target part HP, opponent weapon and AP information, AUTO PILOT label or pilot portrait |
 | Central scene | Y 75–188 | 3D tactical map, Wanzers and range/targeting presentation |
 | Lower panel — player/attacker | Y 188–235 | Player pilot portrait, available AP and attack cost, selected weapon, own part condition |
 
 The upper and lower panels form a paired comparison: opponent above, player below. Their contents are broadly analogous, but should not be assumed to be exact geometric mirrors.
+
+### 2.1 Context header plaque «Выбрать оружие»
+
+The nine supplied screenshots are reported to show the layered construction of the header plaque in the Ordering Table / packet region 0x8013ABC4 .. 0x8013AB18. The assembly resembles a classic nine-slice (9-patch) window: background layers, horizontal stretches, side/corner pieces, then button prompt and text.
+
+**Overall bounds:** approximately X 6–316, Y 15–33.
+
+#### Background layers
+
+Two overlapping TILE rectangles form the dark translucent backing:
+
+| Packet address | Type | Screen rectangle | Color | Blend |
+|---|---|---|---|---|
+| 0x8013ABC4 | TILE | X 8–312, Y 17–30 (304 × 13) | RGB(64,64,64) | Semi-transparency |
+| 0x8013ABB4 | TILE | X 8–312, Y 17–30 (304 × 13) | RGB(0,0,1) | Semi-transparency |
+
+The second dark layer is reported as drawn over the first to produce the final backing shade/depth.
+
+#### Horizontal frame strips
+
+| Packet address | Part | Screen rectangle | Source texture |
+|---|---|---|---|
+| 0x8013ABA0 | Upper horizontal strip | X 6–314, Y 15–17 (308 × 2) | VRAM X 960, V 0 |
+| 0x8013AB8C | Lower horizontal strip | X 6–314, Y 30–33 (reported 306 × 3) | VRAM X 960, V 4 |
+
+The supplied interpretation is that the horizontal pattern has no meaningful horizontal detail and is extended across the plaque using GPU Texture Window / wrapping behavior. The exact Texture Window parameters and sampling behavior should be checked against the captured GPU state before treating this as a confirmed general-purpose tiling rule.
+
+#### Side and corner pieces
+
+| Packet address | Part | Screen rectangle | Size | Source texture |
+|---|---|---|---:|---|
+| 0x8013ABE0 | Upper-right end piece | X 312–316, Y 15–30 | 4 × 15 | Not specified |
+| 0x8013AB6C | Left vertical frame | X 6–10, Y 16–32 | 4 × 16 | VRAM X 962, V 0 |
+| 0x8013AB4C | Lower-right corner piece | X 312–316, Y 30–33 | 4 × 3 | VRAM X 961, V 4 |
+
+#### Button prompt and title text
+
+- Button prompt packet: 0x8013AA14.
+- Circle button icon «○» at X 11–23, Y 18–30 (12 × 12).
+- Reported source: VRAM X 928, V 12; CLUT (912,209).
+- The supplied VRAM screenshot reportedly shows the PS1 button-icon atlas containing ○, ×, △ and □, each 12 × 12 source pixels.
+- The final letter «е» of «Выбрать оружие» is reported at packet 0x8013AB18, screen X 102–108, Y 18–30 (6 × 12), texture X 1000, V 28.
+- Earlier letters are reported in preceding packets, including 0x8013AB04, 0x8013AAF0, and continuing with a -0x14 packet-address stride.
+
+The icon and title glyphs are textured sprites. Their screen-space destination rectangles and source texture dimensions should be tracked separately.
+
+#### Widescreen implications (working design proposal)
+
+1. The frame and backing form a nearly full-width context plaque. The proposed layout treatment is to keep the plaque spanning the widened screen rather than compressing the entire 310-pixel frame into the central 4:3 region.
+2. The Circle icon is square in the reported source and native screen rectangle (12 × 12). Under a horizontal 4:3-to-16:9 stretch it may become wider than tall; a candidate correction is a 9 × 12 destination rectangle, or a separately resampled 9 × 12 source asset. These are proposals, not tested fixes.
+3. The title glyphs are reported as 6 × 12 SPRT rectangles. Preserve glyph proportions; do not assume that changing destination width alone is safe, because textured-rectangle sampling may crop or distort the source.
+4. The horizontal strips, side caps and corner pieces have different roles. Do not apply one uniform transform to every primitive in the plaque.
+5. The plaque is positioned immediately above the upper opponent panel; its full-width behavior should be considered together with the upper panel background, while its icon and text remain bounded content.
+
+The nine-slice classification is a structural interpretation of the supplied primitive inventory. The exact OT traversal order and the full set of packet links should be verified before using the listed RAM addresses as a definitive draw-order sequence.
+
 
 ## 3. Display and drawing state
 
