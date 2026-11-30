@@ -90,6 +90,45 @@ Seven additional screenshots are reported to capture the final «ь» of «Вы�
 
 All seven glyphs are reported as `SPRT` textured rectangles with 6 × 12 px destination size. Their packet addresses descend in regular `0x14`-byte steps, matching the reported 20-byte packet stride. The inter-word space in this header is 4 px; in the previously documented «ОД атаки 3» line, the gap before «3» is 3 px.
 
+#### Remaining glyphs of «Выбрать» and complete title width
+
+Six further screenshots are reported to show the remaining letters of «Выбрать», proceeding from the final «т» back toward the initial «В». Together with the previously documented «ь» and «оружие» glyphs, this completes the reported character-level inventory of the header title.
+
+| Screenshot order | Character | Packet address | Screen rectangle (X0,Y0) → (X1,Y1) | Size | VRAM UV |
+|---:|---|---|---|---:|---|
+| 1 | «т» | `0x8013AA8C` | (56,18) → (62,30) | 6 × 12 | (0,40) |
+| 2 | «а» | `0x8013AA78` | (50,18) → (56,30) | 6 × 12 | (138,28) |
+| 3 | «р» | `0x8013AA64` | (44,18) → (50,30) | 6 × 12 | (228,28) |
+| 4 | «б» | `0x8013AA50` | (38,18) → (44,30) | 6 × 12 | (120,40) |
+| 5 | «ы» | `0x8013AA3C` | (31,18) → (37,30) | 6 × 12 | (246,28); reported 1 px right-side inset |
+| 6 | «В» | `0x8013AA28` | (25,18) → (31,30) | 6 × 12 | (204,16) |
+
+The reported title span is X 11–108, i.e. 97 px from the left edge of the Square button prompt to the right edge of the final «е». The button prompt is the **Square button «□»**, not the Circle button. The title plus prompt is therefore «□ Выбрать оружие» in this capture. The 97 px measurement is the full occupied span; it should not be confused with the text-only advance.
+
+#### DMA/OT transition to the lower player panel
+
+The eighth screenshot in this series is reported to show the queue moving on from the initial title glyph «В» (packet `0x8013AA28`) to primitives belonging to the lower player panel. This is recorded as an observed transition in the captured DMA/Ordering Table sequence; the packet addresses alone do not establish a universal ordering rule beyond this capture.
+
+**Lower full-width backing — TILE**
+
+- Packet address: `0x8013A9FC`
+- Screen rectangle: (0,188)–(320,230), size 320 × 42 px
+- Color: RGB(0,0,1)
+- Semi-transparency blending
+- Earlier screen-layout measurement included the lower frame/border down to Y 235; the TILE rectangle itself is reported to end at Y 230.
+- Widescreen proposal: preserve the strip's screen-spanning role so it continues to cover the full bottom width; do not treat it as a bounded central-4:3 widget.
+
+**Player weapon-slot backing — TILE**
+
+- Packet address: `0x8013A960`
+- Screen rectangle: (140,190)–(202,228), size 62 × 38 px
+- Color: RGB(24,24,24)
+- Semi-transparency blending
+- Reported to frame the player's selected shotgun.
+- Its dimensions and color match the previously documented upper opponent weapon-slot backing (62 × 38 px, RGB(24,24,24)); only the screen position differs in the supplied observations.
+
+This lower-panel observation complements the previously recorded upper weapon-slot tile at `0x8013A060`, X 116, Y 35, size 62 × 38. Preserve the distinction between the full-width panel background and the bounded weapon-slot tile when designing widescreen handling.
+
 #### Shared large-text rendering path — current inference
 
 The header title glyphs and the «ОД атаки 3» counter use the same observed primitive family (`SPRT`), destination glyph dimensions (6 × 12 px), and 20-byte packet stride. This strongly supports a common large-text rendering format and is consistent with a shared text-output routine. The captures alone do not yet prove that both strings are emitted by the exact same CPU function; that requires tracing the code that writes/fills these packets.
