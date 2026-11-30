@@ -1,0 +1,33 @@
+; Front Mission 3 — experimental 16:9 HUD geometry test
+; Target: SLUS-01011 family; packet addresses from Tactical Battle HUD capture.
+; Test only. Assumes the captured RAM packet addresses are still live at EndFrame.
+; If the game rotates/rebuilds these buffers differently, this may have no effect.
+; Full-width panel backgrounds are intentionally untouched.
+; Portrait and overlapping text/portrait packet region are intentionally untouched.
+
+[Experimental HUD - Weapon Slot Tiles Centered 4:3]
+Type = Gameshark
+Activation = EndFrame
+Description = Compresses the two documented 62x38 weapon-slot TILEs to 47x38 and recenters them for a 16:9 output. Experimental packet-address test.
+
+; Upper opponent weapon slot: original X=116 Y=35 W=62 H=38
+; Target X=127 Y=35 W=47 H=38
+D00A3064 6218
+8003A068 007F
+D00A3064 6218
+8003A06A 0023
+D00A3064 6218
+8003A06C 002F
+D00A3064 6218
+8003A06E 0026
+
+; Lower player weapon slot: original X=140 Y=190 W=62 H=38
+; Target X=145 Y=190 W=47 H=38
+D00A3964 6218
+8003A968 0091
+D00A3964 6218
+8003A96A 00BE
+D00A3964 6218
+8003A96C 002F
+D00A3964 6218
+8003A96E 0026
