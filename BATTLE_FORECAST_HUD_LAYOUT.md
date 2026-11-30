@@ -21,7 +21,7 @@ The screen is arranged as two horizontal status panels surrounding a central 3D 
 
 | Region | Logical coordinates | Contents |
 |---|---:|---|
-| Context/action header | Y 15–33 | Framed context label «Выбрать оружие», ○ button prompt |
+| Context/action header | Y 15–33 | Framed context label «Выбрать оружие», □ button prompt |
 | Upper panel — target/opponent | Y 33–75 | Target part HP, opponent weapon and AP information, AUTO PILOT label or pilot portrait |
 | Central scene | Y 75–188 | 3D tactical map, Wanzers and range/targeting presentation |
 | Lower panel — player/attacker | Y 188–235 | Player pilot portrait, available AP and attack cost, selected weapon, own part condition |
@@ -72,6 +72,31 @@ The supplied interpretation is that the horizontal pattern has no meaningful hor
 - Earlier letters are reported in preceding packets, including 0x8013AB04, 0x8013AAF0, and continuing with a -0x14 packet-address stride.
 
 The icon and title glyphs are textured sprites. Their screen-space destination rectangles and source texture dimensions should be tracked separately.
+
+#### Character-by-character trace of «оружие» and «ь»
+
+Seven additional screenshots are reported to capture the final «ь» of «Выбрать» and the word «оружие» one glyph at a time, in reverse string order (right to left). The reported explanation is that PS1 `addPrim` prepends a primitive to the Ordering Table linked list: the last character added is therefore encountered first during GPU submission. This is a useful interpretation of the observed sequence; the actual OT links/traversal should still be checked before treating screenshot order as a universal rule for this buffer.
+
+| Screenshot order | Character | Packet address | Screen rectangle (X0,Y0) → (X1,Y1) | Size | VRAM UV (U,V) |
+|---:|---|---|---|---:|---|
+| 1 | «е» | `0x8013AB18` | (102,18) → (108,30) | 6 × 12 | (162,28) |
+| 2 | «и» | `0x8013AB04` | (96,18) → (102,30) | 6 × 12 | (216,28) |
+| 3 | «ж» | `0x8013AAF0` | (90,18) → (96,30) | 6 × 12 | (174,28) |
+| 4 | «у» | `0x8013AADC` | (84,18) → (90,30) | 6 × 12 | (30,40) |
+| 5 | «р» | `0x8013AAC8` | (78,18) → (84,30) | 6 × 12 | (228,28) |
+| 6 | «о» | `0x8013AAB4` | (72,18) → (78,30) | 6 × 12 | (222,28) |
+| — | Space | — | X 68–72 | 4 px advance | — |
+| 7 | «ь» | `0x8013AAA0` | (62,18) → (68,30) | 6 × 12 | (192,28) |
+
+All seven glyphs are reported as `SPRT` textured rectangles with 6 × 12 px destination size. Their packet addresses descend in regular `0x14`-byte steps, matching the reported 20-byte packet stride. The inter-word space in this header is 4 px; in the previously documented «ОД атаки 3» line, the gap before «3» is 3 px.
+
+#### Shared large-text rendering path — current inference
+
+The header title glyphs and the «ОД атаки 3» counter use the same observed primitive family (`SPRT`), destination glyph dimensions (6 × 12 px), and 20-byte packet stride. This strongly supports a common large-text rendering format and is consistent with a shared text-output routine. The captures alone do not yet prove that both strings are emitted by the exact same CPU function; that requires tracing the code that writes/fills these packets.
+
+The currently inventoried Battle Forecast buffer also contains reported `POLY_FT4` portrait data, `POLY_G4`/`POLY_F4` HP-bar geometry, `TILE` panel/frame pieces, and `SPRT` text and small numeric glyphs. This is a structural inventory of observed packet types, not yet proof that every listed primitive is simultaneously live in one buffer lifetime.
+
+**Trace candidate:** a Write Breakpoint may be placed on a character packet such as `0x8013AB18` (the «е» glyph) or on the portrait candidate `0x8013A3EC`, while reopening the weapon-selection menu. The goal is to capture the Assembly instruction responsible for writing the packet. Because the portrait/text address relationship has a previously noted overlap concern, verify the live packet identity and buffer lifetime before interpreting a hit as a shared generator.
 
 #### Widescreen implications (working design proposal)
 
