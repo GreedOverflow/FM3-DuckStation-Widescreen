@@ -43,3 +43,20 @@ For each upload, add a short note in the commit message or alongside the file:
 - Once a dataset has been analyzed, record durable findings in the project documentation before considering the raw capture disposable.
 - Do not upload copyrighted game discs, BIOS files, full game assets, memory-card images, save files, or personal data.
 - Git history retains uploaded files even if they are later deleted from the current directory. Do not treat deletion as secure erasure.
+
+
+## Current inbox audit (2026-11-30)
+
+The PCSX-Redux Lua recorder scripts have been moved into the curated research archive:
+- `stationary_capture.lua`, `movement_compare.lua`, `tutorial_rotation_capture.lua`
+- supporting tools: `analyze.lua`, `dump_packets.lua`, `dump_packets_v2.lua`, `probe.lua`
+
+Their immutable archived copies and usage notes are in [`docs/research/scripts/`](../docs/research/scripts/README.md). Do not re-upload working copies here; new versions belong in the archive under a new version/date.
+
+The remaining items in `incoming/` are **not classified as disposable**. They are retained pending a separate content/license/utility review:
+- `FM3_UI_Animation_RAM.zip`, `FM3_UI_Animation_frames.csv` — animation-related data and index/manifest.
+- `IDATA Splitter.exe`, `__init__.py`, `fm3_3dblock_importer_v1_0_0.7z` — external tools/source/archive; related preliminary analysis is in the IDATA splitter note.
+- `items.tim`, `table.ini` — resource/texture and table data requiring provenance and format notes.
+- `image_2026-11-30_*.png` — three supporting screenshots; retain until linked to a specific experiment or declared redundant.
+
+No binary, archive, texture data, or screenshot was deleted as part of this cleanup. The inbox remains a quarantine/staging location for items whose provenance or role has not yet been fully verified.
