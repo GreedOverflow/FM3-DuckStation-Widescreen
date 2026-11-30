@@ -2,6 +2,10 @@
 
 This directory is a temporary inbox for raw captures and diagnostic data produced during Front Mission 3 / PCSX-Redux / DuckStation research.
 
+## Curated analysis notes
+
+- [IDATA Splitter and resource table analysis](../docs/research/IDATA_SPLITTER_AND_RESOURCE_TABLE.md) — preliminary reverse-engineering notes for the IDATA splitter, `table.ini`, 3DBlock groups, and animpack groups.
+
 ## Where to upload
 
 Put new, unprocessed files in [`incoming/`](./incoming/).
