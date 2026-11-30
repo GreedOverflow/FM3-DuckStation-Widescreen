@@ -14,7 +14,7 @@
 
 ## 1. Идентификация IDATA Splitter.exe
 
-Файл: [IDATA Splitter.exe](../exchange/incoming/IDATA%20Splitter.exe)
+Файл: [IDATA Splitter.exe](../../exchange/incoming/IDATA%20Splitter.exe)
 
 - Размер: 34 304 байта.
 - Git blob SHA: `dae4a37e4c890597b643b19db798acf45a7b892a`.
@@ -50,7 +50,7 @@
 
 ## 2. Структура table.ini
 
-Файл: [table.ini](../exchange/incoming/table.ini)  
+Файл: [table.ini](../../exchange/incoming/table.ini)  
 Размер: 7 746 байт.  
 Git blob SHA: `bb197c64a906a3f05c2d2e3fa556d4809717a3c7`.
 
@@ -110,7 +110,7 @@ Git blob SHA: `bb197c64a906a3f05c2d2e3fa556d4809717a3c7`.
 
 ## 3. Связь с Blender 3DBlock Importer
 
-В [исходнике Blender-импортёра](../exchange/incoming/__init__.py) ранее были подтверждены:
+В [исходнике Blender-импортёра](../../exchange/incoming/__init__.py) ранее были подтверждены:
 
 - блок типа `0x03` читается как модельный блок;
 - блок типа `0x08` читается как текстурный блок;
@@ -182,9 +182,9 @@ Git blob SHA: `bb197c64a906a3f05c2d2e3fa556d4809717a3c7`.
 
 ## Источники в репозитории
 
-- [IDATA Splitter.exe](../exchange/incoming/IDATA%20Splitter.exe)
-- [table.ini](../exchange/incoming/table.ini)
-- [FM3 3DBlock Importer source](../exchange/incoming/__init__.py)
-- [FM3 3DBlock Importer archive](../exchange/incoming/fm3_3dblock_importer_v1_0_0.7z)
+- [IDATA Splitter.exe](../../exchange/incoming/IDATA%20Splitter.exe)
+- [table.ini](../../exchange/incoming/table.ini)
+- [FM3 3DBlock Importer source](../../exchange/incoming/__init__.py)
+- [FM3 3DBlock Importer archive](../../exchange/incoming/fm3_3dblock_importer_v1_0_0.7z)
 
 Исходные файлы в `exchange/incoming/` не изменялись.
