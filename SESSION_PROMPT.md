@@ -24,10 +24,13 @@
 4. **[LAYERED_WIDESCREEN_RENDERING.md — концепция LWR](LAYERED_WIDESCREEN_RENDERING.md)**  
    Отдельное направление: 3D-сцена 16:9 + 2D-слой 4:3 + композиция. Архитектурная гипотеза, не готовая функция DuckStation. Содержит риски, план экспериментов и ссылки на исходники DuckStation.
 
-5. **[EXTERNAL_RESEARCH.md — внешние исследования и гипотезы](EXTERNAL_RESEARCH.md)**  
+5. **[DUCKSTATION_POSTPROCESSING_SHADERS.md — пользовательские шейдеры DuckStation](DUCKSTATION_POSTPROCESSING_SHADERS.md)**  
+   Shader chain, место постобработки в конвейере, возможности/ограничения и план GLSL-прототипа. Не путать постобработку готового кадра с изменением отдельных GPU-примитивов.
+
+6. **[EXTERNAL_RESEARCH.md — внешние исследования и гипотезы](EXTERNAL_RESEARCH.md)**  
    Внешние идеи и ссылки, прежде всего на PC-порт FM3 / PSXRecomp. Это не результаты тестов нашей PS1-сборки. Не переносить гипотезы в категорию проверенных без отдельной проверки.
 
-6. **[DUCKSTATION_CHT_SYNTAX.md — база синтаксиса читов и патчей](DUCKSTATION_CHT_SYNTAX.md)**  
+7. **[DUCKSTATION_CHT_SYNTAX.md — база синтаксиса читов и патчей](DUCKSTATION_CHT_SYNTAX.md)**  
    Формат .cht, Gameshark и Assembly, опкоды D0/A7/AA/A9, режимы активации, overrides, валидатор и практические замечания для наших MIPS-хуков.
 
 7. **[GPU_PRIMITIVE_INVENTORY.md — реестр GPU-примитивов](GPU_PRIMITIVE_INVENTORY.md)**  
