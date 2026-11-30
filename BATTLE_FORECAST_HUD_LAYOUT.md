@@ -4,7 +4,7 @@
 **Game:** Front Mission 3  
 **Observed state:** tactical battle phase, weapon-selection / battle-forecast screen  
 **Capture reference:** GPU Logger, Frame 12688  
-**Screenshot:** [BATTLE_FORECAST_HUD_FRAME_12688.png](BATTLE_FORECAST_HUD_FRAME_12688.png) — visual reference for the documented Battle Forecast / weapon-selection layout.  
+**Screenshot:** [BATTLE_FORECAST_HUD_FRAME_12688.png](docs/reference-frames/BATTLE_FORECAST_HUD_FRAME_12688.png) — visual reference for the documented Battle Forecast / weapon-selection layout.  
 **Logical display space:** 320 × 240  
 **Status:** working research record; values below are observations supplied during the investigation unless explicitly marked as interpretation.
 
@@ -15,6 +15,8 @@ Use **Battle Forecast HUD** as the short, stable name.
 Full descriptive name: **Duel Tactical HUD — Weapon Selection / Battle Forecast**.
 
 This name identifies the two-participant comparison layout without implying that it is the only tactical HUD state in the game.
+
+**Working layout hypothesis:** the paired upper/lower status panels around a central 3D battle viewport may be a common composition across battle scenes, not a feature unique to weapon selection. The current screenshot and primitive inventory directly document the weapon-selection / Battle Forecast state only; other battle phases should be checked before treating every panel, coordinate, or primitive sequence as universal.
 
 ## 2. Screen composition
 
