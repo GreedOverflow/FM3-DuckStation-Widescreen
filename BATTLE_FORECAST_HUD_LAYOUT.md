@@ -4,6 +4,7 @@
 **Game:** Front Mission 3  
 **Observed state:** tactical battle phase, weapon-selection / battle-forecast screen  
 **Capture reference:** GPU Logger, Frame 12688  
+**Screenshot:** [BATTLE_FORECAST_HUD_FRAME_12688.png](BATTLE_FORECAST_HUD_FRAME_12688.png) — visual reference for the documented Battle Forecast / weapon-selection layout.  
 **Logical display space:** 320 × 240  
 **Status:** working research record; values below are observations supplied during the investigation unless explicitly marked as interpretation.
 
