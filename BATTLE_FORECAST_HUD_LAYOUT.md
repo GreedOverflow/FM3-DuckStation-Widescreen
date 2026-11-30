@@ -1,22 +1,22 @@
-# Battle Forecast / Weapon Selection HUD Layout
+# Tactical Battle HUD Layout
 
 **Document type:** frame-layout and primitive inventory  
 **Game:** Front Mission 3  
-**Observed state:** tactical battle phase, weapon-selection / battle-forecast screen  
+**Observed state:** tactical battle phase, first tutorial mission; contextual prompt «□ Выбрать оружие» is displayed  
 **Capture reference:** GPU Logger, Frame 12688  
-**Screenshot:** [BATTLE_FORECAST_HUD_FRAME_12688.png](docs/reference-frames/BATTLE_FORECAST_HUD_FRAME_12688.png) — visual reference for the documented Battle Forecast / weapon-selection layout.  
+**Screenshot:** [BATTLE_FORECAST_HUD_FRAME_12688.png](docs/reference-frames/BATTLE_FORECAST_HUD_FRAME_12688.png) — visual reference for the documented tactical battle HUD in the first tutorial mission.  
 **Logical display space:** 320 × 240  
 **Status:** working research record; values below are observations supplied during the investigation unless explicitly marked as interpretation.
 
 ## 1. Naming
 
-Use **Battle Forecast HUD** as the short, stable name.
+Use **Tactical Battle HUD** as the short, stable name.
 
-Full descriptive name: **Duel Tactical HUD — Weapon Selection / Battle Forecast**.
+Full descriptive name: **Tactical Battle HUD — paired status panels and central 3D viewport**.
 
-This name identifies the two-participant comparison layout without implying that it is the only tactical HUD state in the game.
+This name identifies the two-participant comparison layout. The screenshot is from the first tutorial mission; «□ Выбрать оружие» is a contextual tutorial prompt reminding the player to use the shotgun and fist, not the name of a weapon-selection screen or a separate screen mode.
 
-**Working layout hypothesis:** the paired upper/lower status panels around a central 3D battle viewport may be a common composition across battle scenes, not a feature unique to weapon selection. The current screenshot and primitive inventory directly document the weapon-selection / Battle Forecast state only; other battle phases should be checked before treating every panel, coordinate, or primitive sequence as universal.
+**Working layout hypothesis:** the paired upper/lower status panels around a central 3D battle viewport may be a common composition across battle scenes, not a feature unique to the tutorial. The current screenshot and primitive inventory directly document this tutorial battle state only; other battle phases should be checked before treating every panel, coordinate, or primitive sequence as universal.
 
 ## 2. Screen composition
 
@@ -33,7 +33,7 @@ The upper and lower panels form a paired comparison: opponent above, player belo
 
 ### 2.1 Context header plaque «Выбрать оружие»
 
-The nine supplied screenshots are reported to show the layered construction of the header plaque in the Ordering Table / packet region 0x8013ABC4 .. 0x8013AB18. The assembly resembles a classic nine-slice (9-patch) window: background layers, horizontal stretches, side/corner pieces, then button prompt and text.
+The supplied screenshots are reported to show the layered construction of the contextual tutorial-prompt plaque in the Ordering Table / packet region 0x8013ABC4 .. 0x8013AB18. The assembly resembles a classic nine-slice (9-patch) window: background layers, horizontal stretches, side/corner pieces, then button prompt and text.
 
 **Overall bounds:** approximately X 6–316, Y 15–33.
 
@@ -297,7 +297,51 @@ Reported glyph rendering parameters:
 
 The character packets are reported at a regular address interval of `0x14` bytes. This is consistent with the 20-byte `SPRT` packet layout described in the capture notes.
 
-## 7. Portrait
+## 7. Lower-right player panel — «Пилот 20» and pilot HP bar
+
+Nine supplied screenshots document the reported construction of the player pilot durability row in the lower-right panel, covering RAM packet addresses `0x8013A844` through `0x8013A8F4`.
+
+### Pilot HP frame and gradient
+
+| Element | Packet address | Screen rectangle | Size | Primitive / appearance |
+|---|---|---|---:|---|
+| HP bar frame | `0x8013A8F4` | (238,218) → (312,225) | 74 × 7 px | `POLY_F4`, RGB(32,32,32), 4 px bevel/skew |
+| HP gradient | `0x8013A8D0` | (239,219) → (311,224) | 72 × 5 px | `POLY_G4`, blue gradient RGB(32,24,104) → RGB(40,240,200) |
+
+The reported frame and fill dimensions match the previously inventoried enemy leg HP bar (74 × 7 px background with a 72 × 5 px inset gradient), while the gradient colors differ. This supports a shared bar geometry/template in this observed HUD state; identical code generation has not yet been established.
+
+### Label «Пилот» — 8 × 8 SPRT glyph cells
+
+| Screenshot order | Character | Packet address | Screen rectangle | Sprite size | VRAM UV | CLUT |
+|---:|---|---|---|---:|---|---|
+| 1 | «т» | `0x8013A8BC` | (236,220) → (244,228) | 8 × 8 | (32,40) | (896,208) |
+| 2 | «о» | `0x8013A8A8` | (230,220) → (238,228) | 8 × 8 | (120,32) | (896,208) |
+| 3 | «л» | `0x8013A894` | (224,220) → (232,228) | 8 × 8 | (96,32) | (896,208) |
+| 4 | «и» | `0x8013A880` | (217,220) → (225,228) | 8 × 8 | (112,32) | (896,208) |
+| 5 | «П» | `0x8013A86C` | (210,220) → (218,228) | 8 × 8 | (80,24) | (896,208) |
+
+All five letters are reported as textured `SPRT` rectangles with 8 × 8 destination cells. Their left edges advance by 7, 7, 6 and 6 pixels respectively, so adjacent 8-pixel cells overlap by 1 or 2 pixels. This is evidence of a variable character advance / spacing rule (sometimes loosely called kerning); the captures do not by themselves prove the existence of a dedicated width table or pair-specific kerning algorithm.
+
+### Numeric value «20» — 6 × 7 SPRT glyphs
+
+| Screenshot order | Character | Packet address | Screen rectangle | Sprite size | VRAM UV | CLUT |
+|---:|---|---|---|---:|---|---|
+| 1 | «0» | `0x8013A858` | (307,220) → (313,227) | 6 × 7 | (192,48) | (896,209) |
+| 2 | «2» | `0x8013A844` | (301,220) → (307,227) | 6 × 7 | (204,48) | (896,209) |
+
+The digit cells meet at X=307 and use the previously observed 6 × 7 numeric-glyph format. In this row, the reported text and value are «Пилот 20».
+
+### What this adds to the font inventory
+
+This capture now documents three distinct `SPRT` destination-cell formats within the observed tactical HUD:
+
+1. **6 × 12 px** — larger title / action text, including «□ Выбрать оружие» and «ОД атаки 3».
+2. **8 × 8 px** — part labels, here «Пилот», with variable horizontal advance despite fixed sprite-cell dimensions.
+3. **6 × 7 px** — compact HP digits, here «20» and previously «280».
+
+The `POLY_F4` / `POLY_G4` pair forms the associated HP-bar frame and gradient. This is a useful per-state inventory, not yet proof that every battle HUD screen or every text string in the game uses only these three formats.
+
+## 8. Portrait
 
 Observed portrait primitive:
 
@@ -313,7 +357,7 @@ Observed portrait primitive:
 
 Additional atlas observations supplied during the investigation: portrait base image occupies a 64 × 80 region; adjacent 64 × 40 regions contain facial-animation patches. Their exact runtime composition mechanism (separate primitives versus changing UV/source data) remains to be confirmed.
 
-## 8. Central 3D scene and clipping observation
+## 9. Central 3D scene and clipping observation
 
 The first reported 3D polygon in the GPU Logger chain is a textured four-vertex polygon from DMA chain `0x801825E0`, appearing after the Drawing Area setup.
 
@@ -330,7 +374,7 @@ The negative X coordinate is evidence that at least this 3D primitive can extend
 
 The exact semantic identity of this polygon (floor/surface) is an interpretation of the observed scene, not a decoded game-object label.
 
-## 9. Rendering implications for widescreen research
+## 10. Rendering implications for widescreen research
 
 These are working design implications, not yet validated patch behavior:
 
@@ -347,7 +391,7 @@ A simple central-4:3 placement transform sometimes considered for bounded UI is:
 
 This is only a candidate mapping for elements intended to remain within the central 4:3 area of a 16:9 output. It is not appropriate for full-width panel backgrounds or 3D geometry, and it must be tested against anchors, widths, clipping, and world-attached markers.
 
-## 10. Evidence status and open questions
+## 11. Evidence status and open questions
 
 ### Directly reported observations
 
