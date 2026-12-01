@@ -13,7 +13,7 @@
 - experiments/2026-11-30_tutorial_rotation_capture.md — конкретный эксперимент.
 - scripts/README.md — реестр PCSX-Redux Lua.
 - IDATA_SPLITTER_AND_RESOURCE_TABLE.md — архивная заметка по вспомогательному исследованию ресурсов.
-- ARCHIVE_GAMESHARK_CHEATS_AND_RAM_MAP.md — архив GameShark/PEC и RAM-контрольные точки; HP и ОД отмечены как игровые входные данные, потенциально связанные с генерацией HUD (полосы/цифры HP, индикаторы и плашки ОД), с отдельными планами проверки.
+- ARCHIVE_GAMESHARK_CHEATS_AND_RAM_MAP.md — общий архив GameShark/PEC и RAM-контрольных точек; ARCHIVE_CHEAT_DB_PILOT_WANZER_MAP.md — полный разбор 16 профилей пилотов и 16 Wanzers: HP/AP, части мехов, 96 Battle Skills, статусы и общие массивы союзников/врагов.
 - FM3_WIDESCREEN_DEVELOPMENT_ROADMAP.md — практическая дорожная карта.
 - STATUS_3D_2D_WIDESCREEN_OBSERVATIONS.md — подробная запись наблюдений STATUS и плана проверки 3D/2D взаимодействия.
 
