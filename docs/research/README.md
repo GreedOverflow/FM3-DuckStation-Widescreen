@@ -14,6 +14,7 @@
 - scripts/README.md — реестр PCSX-Redux Lua.
 - IDATA_SPLITTER_AND_RESOURCE_TABLE.md — архивная заметка по вспомогательному исследованию ресурсов.
 - FM3_WIDESCREEN_DEVELOPMENT_ROADMAP.md — практическая дорожная карта.
+- STATUS_3D_2D_WIDESCREEN_OBSERVATIONS.md — подробная запись наблюдений STATUS и плана проверки 3D/2D взаимодействия.
 
 ## Статусы утверждений
 - Проверено тестом — результат воспроизведён в конкретной версии игры/эмулятора и настройках.
