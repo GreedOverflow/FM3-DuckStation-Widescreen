@@ -205,3 +205,12 @@ DuckStation Widescreen Hack уже расширяет 3D-сцену. Основ�
 - HP/AP влияют на видимые цифры и индикаторы по наблюдениям пользователя; точная цепочка RAM → UI logic → primitive → GPU ещё не прослежена.
 
 Подробная классификация и проверки: docs/research/GAMEPLAY_PILOTS_WANZERS_AND_HANGAR.md и docs/research/FM3_GRAPHICS_ENGINE_AND_2D_RENDERING_THEORY.md.
+
+
+## 11. PCSX-Redux: 8 MB Main RAM и 2 MB VRAM
+
+Текущая исследовательская конфигурация пользователя использует **8 MB основной RAM**. Это отдельно от настройки **2 MB VRAM**. 2 MB VRAM fitment в Redux эмулирует дополнительный GPU VRAM bank и его аппаратную адресацию через GP1(09h); это не дополнительная CPU RAM и не host-side wide framebuffer.
+
+**Решение:** 8 MB Main RAM оставить включённой. 2 MB VRAM по умолчанию не включать: для FM3 HUD/GPU/DMA исследования и W + 4:3 + W она не даёт дополнительной геометрии, не меняет FOV и не исправляет culling. Возвращаться к ней только при отдельной проверке GP1(09h), upper-bank addressing или конкретного GPU-дефекта. Приоритеты Redux: GPU Logger/replay, GPU/DMA capture, VRAM Viewer, GTE/camera trace.
+
+Подробный разбор, аппаратные ограничения и отсеянные/отложенные идеи: `docs/research/PCSX_REDUX_MEMORY_AND_DEBUGGING_TRIAGE.md`.
