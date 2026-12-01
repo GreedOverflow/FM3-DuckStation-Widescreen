@@ -13,6 +13,7 @@
 - experiments/2026-11-30_tutorial_rotation_capture.md — конкретный эксперимент.
 - scripts/README.md — реестр PCSX-Redux Lua.
 - IDATA_SPLITTER_AND_RESOURCE_TABLE.md — архивная заметка по вспомогательному исследованию ресурсов.
+- ARCHIVE_GAMESHARK_CHEATS_AND_RAM_MAP.md — архив GameShark/PEC, контрольные RAM-адреса и отложенные наблюдения по Battle Skills.
 - FM3_WIDESCREEN_DEVELOPMENT_ROADMAP.md — практическая дорожная карта.
 - STATUS_3D_2D_WIDESCREEN_OBSERVATIONS.md — подробная запись наблюдений STATUS и плана проверки 3D/2D взаимодействия.
 
