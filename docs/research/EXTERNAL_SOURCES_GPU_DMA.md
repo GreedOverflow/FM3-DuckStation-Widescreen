@@ -88,3 +88,14 @@ PCSX.getMemPtr() предоставляет доступ к эмулируемо
 2. Внешний код использовать как пример архитектуры, а не как доказательство поведения FM3.
 3. Если заимствуется код, отдельно проверять лицензию и сохранять необходимые notices.
 4. Внутренние результаты проекта записывать в тестовые документы с версией ROM/эмулятора и сырым логом.
+
+
+## 6. PCSX-Redux: расширенная VRAM и replay
+
+- [PCSX-Redux CLI flags](https://pcsx-redux.consoledev.net/cli_flags/) — `-8mb` и `-2mb` управляют именно основной RAM.
+- [PCSX-Redux GPU Logger](https://pcsx-redux.consoledev.net/Debugging/gpu-logger/)
+- [PCSX-Redux playbook: localizing bugs](https://pcsx-redux.consoledev.net/Lua/playbook-localizing-bugs/) — dump/replay GPU command stream и разделение GPU-side от CPU/timing причин.
+- [PSX-SPX GPU specification](https://psx-spx.consoledev.net/graphicsprocessingunitgpu/) — GP1(09h), Y=512..1023, GP0(E1h).bit11 и аппаратные ограничения второго bank.
+- [PCSX-Redux upstream changelog mirror, 2026-10-15](https://www.emucr.com/2026/10/pcsx-redux-git-20261015.html) — в записи PR #2241 перечислены 2 MB VRAM fitment, GP1(09h) bank gate, upper-bank support в software renderer, 1024-row OpenGL VRAM, viewer и save-state.
+
+Практическое различие: 2 MB guest VRAM fitment не является host-side framebuffer allocation для W + 4:3 + W. Для текущей задачи это отдельная, низкоприоритетная диагностическая функция.
